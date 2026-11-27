@@ -36,6 +36,15 @@ class BajaEquipo extends \yii\db\ActiveRecord
             [['equipos_id', 'tipo_baja_id'], 'integer'],
             [['observaciones'], 'string'],
             [['fecha_baja'], 'safe'],
+            [['estado_baja'], 'in', 'range' => ['Activa', 'Anulada']],
+            [['estado_baja'], 'default', 'value' => 'Activa'],
+            [['equipos_id'], 'unique',
+                'targetClass' => self::class,
+                'filter' => static function ($query) {
+                    $query->andWhere(['estado_baja' => 'Activa']);
+                },
+                'message' => 'Este equipo ya tiene una baja registrada.',
+            ],
             [['equipos_id'], 'exist', 'skipOnError' => true, 'targetClass' => Equipos::class, 'targetAttribute' => ['equipos_id' => 'id']],
             [['tipo_baja_id'], 'exist', 'skipOnError' => true, 'targetClass' => TipoBaja::class, 'targetAttribute' => ['tipo_baja_id' => 'id']],
         ];
@@ -52,6 +61,7 @@ class BajaEquipo extends \yii\db\ActiveRecord
             'observaciones' => 'Observaciones',
             'tipo_baja_id' => 'Tipo Baja ID',
             'fecha_baja' => 'Fecha Baja',
+            'estado_baja' => 'Estado de la baja',
         ];
     }
 

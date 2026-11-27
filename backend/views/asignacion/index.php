@@ -10,7 +10,7 @@ use yii\grid\GridView;
 /** @var backend\models\search\AsignacionSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Asignacions';
+$this->title = 'Asignaciones';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="asignacion-index">
@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
-        <?= Html::a('Create Asignacion', ['create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a('Crear asignación', ['create'], ['class' => 'btn btn-success']) ?>
     </p>
 
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
@@ -30,10 +30,26 @@ $this->params['breadcrumbs'][] = $this->title;
             ['class' => 'yii\grid\SerialColumn'],
 
             'id',
-            'equipos_id',
+            [
+                'attribute' => 'equipos_id',
+                'label' => 'Equipo',
+                'value' => function (Asignacion $model) {
+                    return $model->equipos
+                        ? $model->equipos->numero_inventario
+                        : '(sin equipo)';
+                },
+            ],
             'observaciones:ntext',
             'fecha_asignacion',
-            'departamentos_id',
+            [
+                'attribute' => 'departamentos_id',
+                'label' => 'Departamento',
+                'value' => function (Asignacion $model) {
+                    return $model->departamentos
+                        ? $model->departamentos->descripcion
+                        : '(sin departamento)';
+                },
+            ],
             [
                 'class' => ActionColumn::className(),
                 'urlCreator' => function ($action, Asignacion $model, $key, $index, $column) {

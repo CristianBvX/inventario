@@ -33,11 +33,16 @@ class LoginCest
     public function loginUser(FunctionalTester $I)
     {
         $I->amOnRoute('/site/login');
-        $I->fillField('Username', 'erau');
-        $I->fillField('Password', 'password_0');
-        $I->click('login-button');
+        $I->submitForm('#login-form', [
+            'LoginForm' => [
+                'username' => 'erau',
+                'password' => 'password_0',
+                'rememberMe' => 1,
+            ],
+        ]);
 
-        $I->see('Logout (erau)', 'form button[type=submit]');
+        $I->see('Bienvenido erau!');
+        $I->see('Cerrar Sesión');
         $I->dontSeeLink('Login');
         $I->dontSeeLink('Signup');
     }

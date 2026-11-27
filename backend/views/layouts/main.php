@@ -5,6 +5,7 @@
 
 use backend\assets\AppAsset;
 use yii\helpers\Html;
+use yii\helpers\Url;
 use common\widgets\Alert;
 use yii\bootstrap5\Breadcrumbs;
 
@@ -39,6 +40,12 @@ AppAsset::register($this);
                     <?= Breadcrumbs::widget([
                         'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
                     ]) ?>
+                    <div class="mb-3">
+                        <?= Html::button('<i class="ri-arrow-left-line me-1"></i> Regresar', [
+                            'class' => 'btn btn-outline-secondary btn-sm',
+                            'onclick' => "if (document.referrer && document.referrer.indexOf(window.location.origin) === 0) { window.history.back(); } else { window.location.href = '" . Url::to(['/site/index']) . "'; }",
+                        ]) ?>
+                    </div>
                     <?= Alert::widget() ?>
                     <?= $content ?>
                 </div>

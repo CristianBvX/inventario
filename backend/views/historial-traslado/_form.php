@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
+use kartik\select2\Select2;
 
 /** @var yii\web\View $this */
 /** @var common\models\HistorialTraslado $model */
@@ -12,7 +13,11 @@ use yii\widgets\ActiveForm;
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?= $form->field($model, 'equipos_id')->textInput() ?>
+    <?= $form->field($model, 'equipos_id')->widget(Select2::class, [
+        'data' => $equipos,
+        'options' => ['placeholder' => 'Seleccione un equipo...'],
+        'pluginOptions' => ['allowClear' => true],
+    ]) ?>
 
     <?= $form->field($model, 'motivo_traslado')->textInput(['maxlength' => true]) ?>
 

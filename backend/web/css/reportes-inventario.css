@@ -1,0 +1,306 @@
+.reportes-inventario,
+.reporte-equipos-departamento,
+.reporte-equipos-prestados,
+.reporte-hardware-tipo {
+    --report-primary: #1f4e78;
+    --report-primary-dark: #173753;
+    --report-soft: #eef5fb;
+    --report-border: #dce5ee;
+}
+
+.reportes-inventario > .d-flex:first-child,
+.reporte-equipos-departamento > .d-flex:first-child,
+.reporte-equipos-prestados > .d-flex:first-child,
+.reporte-hardware-tipo > .d-flex:first-child {
+    position: relative;
+    overflow: hidden;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--report-border);
+    border-left: 5px solid var(--report-primary);
+    border-radius: 0.8rem;
+    background: linear-gradient(135deg, #ffffff 0%, var(--report-soft) 100%);
+    box-shadow: 0 0.35rem 1rem rgba(31, 78, 120, 0.08);
+}
+
+.reportes-inventario > .d-flex:first-child::after,
+.reporte-equipos-departamento > .d-flex:first-child::after,
+.reporte-equipos-prestados > .d-flex:first-child::after,
+.reporte-hardware-tipo > .d-flex:first-child::after {
+    position: absolute;
+    right: 1.5rem;
+    bottom: -1.5rem;
+    width: 7rem;
+    height: 7rem;
+    border-radius: 50%;
+    background: rgba(31, 78, 120, 0.08);
+    content: "";
+}
+
+.reportes-inventario h2,
+.reporte-equipos-departamento h2,
+.reporte-equipos-prestados h2,
+.reporte-hardware-tipo h2 {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0.25rem;
+    color: var(--report-primary-dark);
+    font-weight: 700;
+}
+
+.reportes-inventario > .d-flex:first-child p,
+.reporte-equipos-departamento > .d-flex:first-child p,
+.reporte-equipos-prestados > .d-flex:first-child p,
+.reporte-hardware-tipo > .d-flex:first-child p {
+    position: relative;
+    z-index: 1;
+}
+
+.reportes-inventario > .d-flex:first-child .btn,
+.reporte-equipos-departamento > .d-flex:first-child .btn,
+.reporte-equipos-prestados > .d-flex:first-child .btn,
+.reporte-hardware-tipo > .d-flex:first-child .btn {
+    position: relative;
+    z-index: 1;
+    border-color: var(--report-primary);
+    color: var(--report-primary);
+    font-weight: 600;
+}
+
+.reportes-inventario > .d-flex:first-child .btn:hover,
+.reporte-equipos-departamento > .d-flex:first-child .btn:hover,
+.reporte-equipos-prestados > .d-flex:first-child .btn:hover,
+.reporte-hardware-tipo > .d-flex:first-child .btn:hover {
+    background: var(--report-primary);
+    color: #ffffff;
+}
+
+.reportes-inventario form.card,
+.reporte-equipos-departamento form.card,
+.reporte-equipos-prestados form.card,
+.reporte-hardware-tipo form.card {
+    border: 1px solid var(--report-border);
+    border-radius: 0.8rem;
+    border-top: 3px solid var(--report-primary);
+    box-shadow: 0 0.25rem 0.8rem rgba(15, 23, 42, 0.06);
+}
+
+.reportes-inventario form.card::before,
+.reporte-equipos-departamento form.card::before,
+.reporte-equipos-prestados form.card::before,
+.reporte-hardware-tipo form.card::before {
+    display: block;
+    margin-bottom: 0.85rem;
+    color: var(--report-primary-dark);
+    content: "Filtros de consulta";
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.reportes-inventario form .form-label,
+.reporte-equipos-departamento form .form-label,
+.reporte-equipos-prestados form .form-label,
+.reporte-hardware-tipo form .form-label {
+    color: #475569;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.reportes-inventario form .form-control,
+.reportes-inventario form .select2-container--default .select2-selection--single,
+.reporte-equipos-departamento form .form-control,
+.reporte-equipos-departamento form .select2-container--default .select2-selection--single,
+.reporte-equipos-prestados form .form-control,
+.reporte-equipos-prestados form .select2-container--default .select2-selection--single,
+.reporte-hardware-tipo form .form-control,
+.reporte-hardware-tipo form .select2-container--default .select2-selection--single {
+    border-color: #cbd5e1;
+    border-radius: 0.45rem;
+    min-height: 2.45rem;
+}
+
+.reportes-inventario form .btn-primary,
+.reporte-equipos-departamento form .btn-primary,
+.reporte-equipos-prestados form .btn-primary,
+.reporte-hardware-tipo form .btn-primary {
+    border-color: var(--report-primary);
+    background: var(--report-primary);
+}
+
+.reportes-inventario form .btn-primary:hover,
+.reporte-equipos-departamento form .btn-primary:hover,
+.reporte-equipos-prestados form .btn-primary:hover,
+.reporte-hardware-tipo form .btn-primary:hover {
+    border-color: var(--report-primary-dark);
+    background: var(--report-primary-dark);
+}
+
+.reportes-inventario .card,
+.reporte-equipos-departamento .card,
+.reporte-equipos-prestados .card,
+.reporte-hardware-tipo .card {
+    border-color: var(--report-border);
+    border-radius: 0.7rem;
+}
+
+.reportes-inventario .row.g-3.mb-4 > div > .card,
+.reporte-equipos-prestados .row.g-3.mb-4 > div > .card,
+.reporte-equipos-departamento .row.g-2.mb-4 > div > .card,
+.reporte-hardware-tipo .row.g-3.mb-4 > div > .card {
+    border-top: 3px solid var(--report-primary);
+    box-shadow: 0 0.25rem 0.75rem rgba(15, 23, 42, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reportes-inventario .row.g-3.mb-4 > div > .card:hover,
+.reporte-equipos-prestados .row.g-3.mb-4 > div > .card:hover,
+.reporte-equipos-departamento .row.g-2.mb-4 > div > .card:hover,
+.reporte-hardware-tipo .row.g-3.mb-4 > div > .card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(31, 78, 120, 0.12);
+    transform: translateY(-2px);
+}
+
+.reportes-inventario .fs-4,
+.reportes-inventario .fs-5,
+.reporte-equipos-departamento .fs-4,
+.reporte-equipos-prestados .fs-4,
+.reporte-equipos-prestados .fs-5,
+.reporte-hardware-tipo .fs-4,
+.reporte-hardware-tipo .fs-5 {
+    color: var(--report-primary-dark);
+}
+
+.reportes-inventario .table-responsive,
+.reporte-equipos-departamento .table-responsive,
+.reporte-equipos-prestados .table-responsive,
+.reporte-hardware-tipo .table-responsive {
+    border-radius: 0.7rem;
+}
+
+.reportes-inventario table,
+.reporte-equipos-departamento table,
+.reporte-equipos-prestados table,
+.reporte-hardware-tipo table {
+    margin: 0;
+}
+
+.reportes-inventario table thead th,
+.reporte-equipos-departamento table thead th,
+.reporte-equipos-prestados table thead th,
+.reporte-hardware-tipo table thead th {
+    padding: 0.85rem 0.75rem;
+    background: var(--report-primary);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.reportes-inventario table tbody td,
+.reporte-equipos-departamento table tbody td,
+.reporte-equipos-prestados table tbody td,
+.reporte-hardware-tipo table tbody td {
+    padding: 0.75rem;
+    color: #334155;
+    vertical-align: middle;
+}
+
+.reportes-inventario table tbody tr:hover,
+.reporte-equipos-departamento table tbody tr:hover,
+.reporte-equipos-prestados table tbody tr:hover,
+.reporte-hardware-tipo table tbody tr:hover {
+    --bs-table-hover-bg: #edf5fb;
+}
+
+.reportes-inventario table tbody td:first-child,
+.reporte-equipos-departamento table tbody td:nth-child(2),
+.reporte-equipos-prestados table tbody td:first-child,
+.reporte-hardware-tipo table tbody td:first-child {
+    color: var(--report-primary-dark);
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .reportes-inventario > .d-flex:first-child,
+    .reporte-equipos-departamento > .d-flex:first-child,
+    .reporte-equipos-prestados > .d-flex:first-child,
+    .reporte-hardware-tipo > .d-flex:first-child {
+        padding: 1rem;
+    }
+
+    .reportes-inventario > .d-flex:first-child .btn,
+    .reporte-equipos-departamento > .d-flex:first-child .btn,
+    .reporte-equipos-prestados > .d-flex:first-child .btn,
+    .reporte-hardware-tipo > .d-flex:first-child .btn {
+        width: 100%;
+    }
+}
+
+html[data-bs-theme="dark"] {
+    --report-primary: #6ea8d7;
+    --report-primary-dark: #b7d7f0;
+    --report-soft: #1d3345;
+    --report-border: #334b60;
+}
+
+html[data-bs-theme="dark"] .reportes-inventario > .d-flex:first-child,
+html[data-bs-theme="dark"] .reporte-equipos-departamento > .d-flex:first-child,
+html[data-bs-theme="dark"] .reporte-equipos-prestados > .d-flex:first-child,
+html[data-bs-theme="dark"] .reporte-hardware-tipo > .d-flex:first-child {
+    background: linear-gradient(135deg, #172431 0%, #1d3345 100%);
+    border-color: var(--report-border);
+}
+
+html[data-bs-theme="dark"] .reportes-inventario form.card,
+html[data-bs-theme="dark"] .reporte-equipos-departamento form.card,
+html[data-bs-theme="dark"] .reporte-equipos-prestados form.card,
+html[data-bs-theme="dark"] .reporte-hardware-tipo form.card,
+html[data-bs-theme="dark"] .reportes-inventario .card,
+html[data-bs-theme="dark"] .reporte-equipos-departamento .card,
+html[data-bs-theme="dark"] .reporte-equipos-prestados .card,
+html[data-bs-theme="dark"] .reporte-hardware-tipo .card {
+    border-color: var(--report-border);
+    background-color: #172431;
+    color: #d7e2ed;
+}
+
+html[data-bs-theme="dark"] .reportes-inventario form .form-label,
+html[data-bs-theme="dark"] .reporte-equipos-departamento form .form-label,
+html[data-bs-theme="dark"] .reporte-equipos-prestados form .form-label,
+html[data-bs-theme="dark"] .reporte-hardware-tipo form .form-label,
+html[data-bs-theme="dark"] .reportes-inventario form.card::before,
+html[data-bs-theme="dark"] .reporte-equipos-departamento form.card::before,
+html[data-bs-theme="dark"] .reporte-equipos-prestados form.card::before,
+html[data-bs-theme="dark"] .reporte-hardware-tipo form.card::before {
+    color: #b7d7f0;
+}
+
+html[data-bs-theme="dark"] .reportes-inventario form .form-control,
+html[data-bs-theme="dark"] .reporte-equipos-departamento form .form-control,
+html[data-bs-theme="dark"] .reporte-equipos-prestados form .form-control,
+html[data-bs-theme="dark"] .reporte-hardware-tipo form .form-control,
+html[data-bs-theme="dark"] .reportes-inventario form .select2-container--default .select2-selection--single,
+html[data-bs-theme="dark"] .reporte-equipos-departamento form .select2-container--default .select2-selection--single,
+html[data-bs-theme="dark"] .reporte-equipos-prestados form .select2-container--default .select2-selection--single,
+html[data-bs-theme="dark"] .reporte-hardware-tipo form .select2-container--default .select2-selection--single {
+    border-color: #49657d;
+    background-color: #1d2d3b;
+    color: #e6eef5;
+}
+
+html[data-bs-theme="dark"] .reportes-inventario table tbody td,
+html[data-bs-theme="dark"] .reporte-equipos-departamento table tbody td,
+html[data-bs-theme="dark"] .reporte-equipos-prestados table tbody td,
+html[data-bs-theme="dark"] .reporte-hardware-tipo table tbody td {
+    color: #d7e2ed;
+}
+
+html[data-bs-theme="dark"] .reportes-inventario table tbody tr:hover,
+html[data-bs-theme="dark"] .reporte-equipos-departamento table tbody tr:hover,
+html[data-bs-theme="dark"] .reporte-equipos-prestados table tbody tr:hover,
+html[data-bs-theme="dark"] .reporte-hardware-tipo table tbody tr:hover {
+    --bs-table-hover-bg: #263d50;
+}

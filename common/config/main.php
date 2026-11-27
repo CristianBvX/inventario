@@ -1,5 +1,6 @@
 <?php
 return [
+    'timeZone' => 'America/Mexico_City',
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
         '@npm'   => '@vendor/npm-asset',

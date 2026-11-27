@@ -14,8 +14,8 @@ return [
 
     // Aliases need to be defined at the root level, not inside components
     'aliases' => [
-        '@frontendUrl' => 'http://localhost/jdrh_suite_yii2_advanced_2049/frontend/web',
-        '@backendUrl'  => 'http://localhost/jdrh_suite_yii2_advanced_2049/backend/web',
+        '@frontendUrl' => 'http://localhost/normall/frontend/web',
+        '@backendUrl'  => 'http://localhost/normall/backend/web',
     ],
 
     'components' => [

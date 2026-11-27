@@ -994,6 +994,16 @@ use common\models\PermisosHelpers;
                                 </a>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link menu-link" href="<?= Url::to(['/prestamos']); ?>">
+                                    <i class="ri-hand-coin-line"></i> <span data-key="t-prestamos">Préstamos</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link menu-link" href="<?= Url::to(['/movimientos-inventario']); ?>">
+                                    <i class="ri-file-list-3-line"></i> <span data-key="t-movimientos-inventario">Movimientos de inventario</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link menu-link" href="<?= Url::to(['/historial-traslado']); ?>">
                                     <i class="ri-time-history-line"></i> <span data-key="t-historial-traslado">Historial de Traslados</span>
                                 </a>

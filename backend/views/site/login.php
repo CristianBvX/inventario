@@ -91,8 +91,6 @@ $this->title = 'Login';
                 <div class="p-2 mt-4">
 
                   <?php $form = ActiveForm::begin(['id' => 'login-form']); ?>
-                  <form>
-
 
                     <?= $form->field($model, 'username')->textInput([
                       'autofocus' => true,
@@ -126,8 +124,6 @@ $this->title = 'Login';
                 </div>
 
               </div>
-
-              </form>
 
               <?php ActiveForm::end(); ?>
 

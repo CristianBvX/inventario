@@ -111,8 +111,7 @@ $script = <<< JS
     var \$marca = $('#equipos-marca_id');
     var \$modelo = $('#equipos-modelos_id');
 
-    \$marca.on('change', function() {
-        var marcaId = \$(this).val();
+    function cargarModelos(marcaId, modeloSeleccionado) {
 
         \$modelo.html('<option value="">Cargando modelos...</option>').trigger('change');
 
@@ -135,16 +134,20 @@ $script = <<< JS
                         opciones += '<option value="' + key + '">' + resp[key] + '</option>';
                     });
                 }
-                \$modelo.html(opciones).trigger('change');
+                \$modelo.html(opciones).val(modeloSeleccionado || '').trigger('change');
             },
             error: function() {
                 \$modelo.html('<option value="">Error al cargar modelos</option>').trigger('change');
             }
         });
+    }
+
+    \$marca.on('change', function() {
+        cargarModelos(\$(this).val(), null);
     });
 
     if (\$marca.val()) {
-        \$marca.trigger('change');
+        cargarModelos(\$marca.val(), \$modelo.val());
     }
 })();
 JS;

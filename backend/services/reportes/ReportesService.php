@@ -7,8 +7,17 @@ use backend\forms\reportes\BecasApoyosReportRequest;
 use backend\forms\reportes\ForaneosEstudiantesReportRequest;
 use backend\forms\reportes\RiesgoCanalizacionReportRequest;
 use backend\forms\reportes\SaludCondicionesReportRequest;
+use backend\forms\reportes\EquiposPorDepartamentoReportRequest;
+use backend\forms\reportes\EquiposPrestadosReportRequest;
+use backend\forms\reportes\EquiposTipoReportRequest;
 use backend\repositories\reportes\ReportesRepository;
 use common\models\Alumnos;
+use common\models\Asignacion;
+use common\models\Equipos;
+use common\models\MovimientosInventario;
+use common\models\Prestamos;
+use common\models\TipoEquipo;
+use backend\forms\reportes\InventarioReportRequest;
 use yii\data\Pagination;
 use yii\db\Expression;
 
@@ -21,6 +30,62 @@ class ReportesService
         private ReportesRepository $repository,
         private ReportFormatter $formatter
     ) {
+    }
+
+    public function generarReporteInventario(InventarioReportRequest $request): array
+    {
+        $query = MovimientosInventario::find()->with([
+            'equipo',
+            'responsable',
+            'departamentoOrigen',
+            'departamentoDestino',
+        ]);
+
+        if ($request->equipo_id) {
+            $query->andWhere(['equipos_id' => $request->equipo_id]);
+        }
+        if ($request->tipo_movimiento) {
+            $query->andWhere(['tipo_movimiento' => $request->tipo_movimiento]);
+        }
+        if ($request->perfil_id) {
+            $query->andWhere(['perfil_id' => $request->perfil_id]);
+        }
+        if ($request->departamento_destino_id) {
+            $query->andWhere(['departamento_destino_id' => $request->departamento_destino_id]);
+        }
+        if ($request->fecha_desde) {
+            $query->andWhere(['>=', 'fecha_movimiento', $request->fecha_desde . ' 00:00:00']);
+        }
+        if ($request->fecha_hasta) {
+            $query->andWhere(['<=', 'fecha_movimiento', $request->fecha_hasta . ' 23:59:59']);
+        }
+
+        $movimientos = $query
+            ->orderBy(['fecha_movimiento' => SORT_DESC, 'id' => SORT_DESC])
+            ->all();
+
+        $items = [];
+        $porTipo = [];
+        foreach ($movimientos as $movimiento) {
+            $tipo = $movimiento->tipo_movimiento;
+            $porTipo[$tipo] = ($porTipo[$tipo] ?? 0) + 1;
+            $items[] = [
+                'fecha' => $movimiento->fecha_movimiento,
+                'equipo' => $movimiento->equipo ? $movimiento->equipo->numero_inventario : 'No definido',
+                'movimiento' => $tipo,
+                'responsable' => $movimiento->responsable ? $movimiento->responsable->nombreCompleto : 'No definido',
+                'origen' => $movimiento->departamentoOrigen ? $movimiento->departamentoOrigen->descripcion : 'No definido',
+                'destino' => $movimiento->departamentoDestino ? $movimiento->departamentoDestino->descripcion : 'No definido',
+                'observaciones' => $movimiento->observaciones ?: 'Sin observaciones',
+            ];
+        }
+
+        return [
+            'items' => $items,
+            'total' => count($items),
+            'porTipo' => $porTipo,
+            'filtros' => $request->obtenerFiltros(),
+        ];
     }
 
     /**
@@ -416,6 +481,158 @@ class ReportesService
             new Expression("EXISTS (SELECT 1 FROM alum_tratamientos atr WHERE atr.alumnos_id = {$alumnoAlias}.id)"),
             new Expression("EXISTS (SELECT 1 FROM alum_alergia aal WHERE aal.alumnos_id = {$alumnoAlias}.id)"),
             new Expression("EXISTS (SELECT 1 FROM alum_enfermedades_cronicas aec WHERE aec.alumnos_id = {$alumnoAlias}.id)"),
+        ];
+    }
+
+    /**
+     * Genera los datos para el reporte de equipos asignados por departamento.
+     */
+    public function generarReporteEquiposPorDepartamento(EquiposPorDepartamentoReportRequest $request): array
+    {
+        $query = Asignacion::find()
+            ->alias('a')
+            ->joinWith([
+                'equipos e',
+                'equipos.tipoEquipo te',
+                'equipos.marca m',
+                'equipos.modelo mo',
+                'equipos.estadoEquipo ee',
+                'departamentos d',
+            ])
+            ->andWhere(['<>', 'ee.descripcion', 'Baja']);
+
+        if ($request->departamento_id) {
+            $query->andWhere(['a.departamentos_id' => $request->departamento_id]);
+        }
+        if ($request->tipo_equipo_id) {
+            $query->andWhere(['e.tipo_equipo_id' => $request->tipo_equipo_id]);
+        }
+
+        $asignaciones = $query->orderBy(['d.descripcion' => SORT_ASC, 'e.numero_inventario' => SORT_ASC])->all();
+
+        $items = [];
+        $porDepartamento = [];
+        foreach ($asignaciones as $asignacion) {
+            $dep = $asignacion->departamentos ? $asignacion->departamentos->descripcion : 'Sin departamento';
+            $equipo = $asignacion->equipos;
+            $porDepartamento[$dep] = ($porDepartamento[$dep] ?? 0) + 1;
+            $items[] = [
+                'departamento'   => $dep,
+                'inventario'     => $equipo ? $equipo->numero_inventario : 'N/A',
+                'tipo'           => $equipo && $equipo->tipoEquipo ? $equipo->tipoEquipo->descripcion : 'N/A',
+                'marca'          => $equipo && $equipo->marca ? $equipo->marca->descripcion : 'N/A',
+                'modelo'         => $equipo && $equipo->modelo ? $equipo->modelo->descripcion : 'N/A',
+                'estado'         => $equipo && $equipo->estadoEquipo ? $equipo->estadoEquipo->descripcion : 'N/A',
+                'fecha_asignacion' => $asignacion->fecha_asignacion,
+            ];
+        }
+
+        return [
+            'items'          => $items,
+            'total'          => count($items),
+            'porDepartamento' => $porDepartamento,
+        ];
+    }
+
+    /**
+     * Genera los datos para el reporte de equipos actualmente prestados.
+     */
+    public function generarReporteEquiposPrestados(EquiposPrestadosReportRequest $request): array
+    {
+        $query = Prestamos::find()
+            ->with(['equipo.tipoEquipo', 'equipo.marca', 'equipo.modelo', 'responsable'])
+            ->andWhere(['prestamos.estado' => 'Prestado']);
+
+        if ($request->perfil_id) {
+            $query->andWhere(['perfil_id' => $request->perfil_id]);
+        }
+        if ($request->tipo_equipo_id) {
+            $query->joinWith(['equipo e2'])
+                ->andWhere(['e2.tipo_equipo_id' => $request->tipo_equipo_id]);
+        }
+
+        $prestamos = $query->orderBy(['fecha_salida' => SORT_DESC])->all();
+
+        $items = [];
+        $porTipo = [];
+        foreach ($prestamos as $prestamo) {
+            $equipo = $prestamo->equipo;
+            $tipo   = $equipo && $equipo->tipoEquipo ? $equipo->tipoEquipo->descripcion : 'N/A';
+            $porTipo[$tipo] = ($porTipo[$tipo] ?? 0) + 1;
+            $items[] = [
+                'inventario'          => $equipo ? $equipo->numero_inventario : 'N/A',
+                'tipo'                => $tipo,
+                'marca'               => $equipo && $equipo->marca ? $equipo->marca->descripcion : 'N/A',
+                'responsable'         => $prestamo->responsable ? $prestamo->responsable->nombreCompleto : 'N/A',
+                'fecha_salida'        => $prestamo->fecha_salida,
+                'fecha_prog'          => $prestamo->fecha_devolucion_programada,
+                'observaciones'       => $prestamo->observaciones ?: '—',
+            ];
+        }
+
+        return [
+            'items'   => $items,
+            'total'   => count($items),
+            'porTipo' => $porTipo,
+        ];
+    }
+
+    /**
+     * Genera los datos para el reporte de equipos de uno o varios tipos de hardware.
+     *
+     * @param string|array $tipos  Descripción(es) exacta(s) del tipo en la tabla tipo_equipo.
+     */
+    public function generarReporteEquiposTipo(EquiposTipoReportRequest $request, string|array $tipos): array
+    {
+        $tipos = (array) $tipos;
+        $tipoDescripcion = implode(' / ', $tipos);
+
+        $query = Equipos::find()
+            ->alias('eq')
+            ->joinWith(['tipoEquipo te', 'marca m', 'modelo mo', 'estadoEquipo ee'])
+            ->andWhere(['in', 'te.descripcion', $tipos]);
+
+        if ($request->departamento_id) {
+            $query->leftJoin('asignacion asig', 'asig.equipos_id = eq.id')
+                ->andWhere(['asig.departamentos_id' => $request->departamento_id]);
+        }
+        if ($request->estado_equipo_id) {
+            $query->andWhere(['eq.estado_equipo_id' => $request->estado_equipo_id]);
+        }
+
+        $equipos = $query->orderBy(['eq.numero_inventario' => SORT_ASC])->all();
+
+        $items = [];
+        $porEstado = [];
+        foreach ($equipos as $equipo) {
+            $estado = $equipo->estadoEquipo ? $equipo->estadoEquipo->descripcion : 'N/A';
+            $porEstado[$estado] = ($porEstado[$estado] ?? 0) + 1;
+
+            // Obtener departamento asignado si existe
+            $asignacion = Asignacion::find()
+                ->with('departamentos')
+                ->andWhere(['equipos_id' => $equipo->id])
+                ->one();
+            $departamento = $asignacion && $asignacion->departamentos
+                ? $asignacion->departamentos->descripcion
+                : '—';
+
+            $items[] = [
+                'inventario'  => $equipo->numero_inventario,
+                'serie'       => $equipo->numero_serie ?: '—',
+                'marca'       => $equipo->marca ? $equipo->marca->descripcion : 'N/A',
+                'modelo'      => $equipo->modelo ? $equipo->modelo->descripcion : 'N/A',
+                'estado'      => $estado,
+                'departamento' => $departamento,
+                'fecha_alta'  => $equipo->fecha_alta,
+            ];
+        }
+
+        return [
+            'items'     => $items,
+            'total'     => count($items),
+            'porEstado' => $porEstado,
+            'tipo'      => $tipoDescripcion,
         ];
     }
 }

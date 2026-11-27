@@ -11,12 +11,20 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\filters\VerbFilter;
+use yii\filters\AccessControl;
 use yii\helpers\ArrayHelper;
 use common\models\Modelos;
 use common\models\EstadoEquipo;
 use common\models\Marcas;
 use common\models\TipoEquipo;
 use common\models\TipoAlta;
+use common\models\MovimientosInventario;
+use common\models\PermisosHelpers;
+use common\models\Asignacion;
+use common\models\BajaEquipo;
+use common\models\Prestamos;
+use common\models\HistorialTraslado;
+use yii\web\ForbiddenHttpException;
 
 /**
  * EquiposController implements the CRUD actions for Equipos model.
@@ -28,6 +36,30 @@ class EquiposController extends Controller
         return array_merge(
             parent::behaviors(),
             [
+                'access' => [
+                    'class' => AccessControl::class,
+                    'only' => ['index', 'view', 'create', 'update', 'delete'],
+                    'rules' => [
+                        [
+                            'actions' => ['index', 'view', 'create'],
+                            'allow' => true,
+                            'roles' => ['@'],
+                            'matchCallback' => static function ($rule, $action) {
+                                return PermisosHelpers::requerirMinimoRol('Admin')
+                                    && PermisosHelpers::requerirEstado('Activo');
+                            },
+                        ],
+                        [
+                            'actions' => ['update', 'delete'],
+                            'allow' => true,
+                            'roles' => ['@'],
+                            'matchCallback' => static function ($rule, $action) {
+                                return PermisosHelpers::requerirMinimoRol('SuperUsuario')
+                                    && PermisosHelpers::requerirEstado('Activo');
+                            },
+                        ],
+                    ],
+                ],
                 'verbs' => [
                     'class' => VerbFilter::className(),
                     'actions' => [
@@ -86,7 +118,10 @@ class EquiposController extends Controller
 
         // FORMATO CORRECTO DE FECHA
         if ($model->fecha_alta) {
-            $model->fecha_alta = str_replace('T', ' ', $model->fecha_alta) . ':00';
+            $model->fecha_alta = str_replace('T', ' ', $model->fecha_alta);
+            if (strlen($model->fecha_alta) === 16) {
+                $model->fecha_alta .= ':00';
+            }
         }
 
         // Obtener archivos
@@ -124,7 +159,20 @@ class EquiposController extends Controller
                 $model->foto_numero_serie = $filename;
             }
 
-            $model->save(false);
+            if (!$model->save()) {
+                return $this->render('create', [
+                    'model' => $model,
+                    'marcas' => $marcas,
+                    'modelos' => [],
+                    'estados' => $estados,
+                    'tiposEquipo' => $tiposEquipo,
+                    'tiposAlta' => $tiposAlta,
+                ]);
+            }
+            MovimientosInventario::registrar('Alta', $model->id, [
+                'referencia_id' => $model->id,
+                'observaciones' => 'Alta del equipo en el catálogo.',
+            ]);
             return $this->redirect(['view', 'id' => $model->id]);
         }
     }
@@ -163,7 +211,10 @@ class EquiposController extends Controller
 
         // FORMATO CORRECTO DE FECHA
         if ($model->fecha_alta) {
-            $model->fecha_alta = str_replace('T', ' ', $model->fecha_alta) . ':00';
+            $model->fecha_alta = str_replace('T', ' ', $model->fecha_alta);
+            if (strlen($model->fecha_alta) === 16) {
+                $model->fecha_alta .= ':00';
+            }
         }
 
         $path = Yii::getAlias('@frontend/web/uploads/equipos/');
@@ -204,7 +255,16 @@ class EquiposController extends Controller
             $model->foto_numero_serie = $fotoSerieActual;
         }
 
-        $model->save(false);
+        if (!$model->save()) {
+            return $this->render('update', [
+                'model' => $model,
+                'marcas' => $marcas,
+                'modelos' => $modelos,
+                'estados' => $estados,
+                'tiposEquipo' => $tiposEquipo,
+                'tiposAlta' => $tiposAlta,
+            ]);
+        }
         return $this->redirect(['view', 'id' => $model->id]);
     }
 
@@ -224,7 +284,25 @@ class EquiposController extends Controller
      */
     public function actionDelete($id)
     {
-        $this->findModel($id)->delete();
+        $model = $this->findModel($id);
+
+        $enUso = Asignacion::find()->where(['equipos_id' => $model->id])->exists()
+            || Prestamos::find()->where(['equipos_id' => $model->id])->exists()
+            || BajaEquipo::find()->where(['equipos_id' => $model->id])->exists()
+            || MovimientosInventario::find()->where(['equipos_id' => $model->id])->exists()
+            || HistorialTraslado::find()->where(['equipos_id' => $model->id])->exists();
+
+        if ($enUso) {
+            Yii::$app->session->setFlash(
+                'error',
+                'No se puede eliminar el equipo porque tiene asignaciones, préstamos, bajas, traslados o movimientos registrados.'
+            );
+            return $this->redirect(['view', 'id' => $model->id]);
+        }
+
+        if (!$model->delete()) {
+            throw new ForbiddenHttpException('No fue posible eliminar el equipo.');
+        }
         return $this->redirect(['index']);
     }
 

@@ -3,10 +3,15 @@
 namespace backend\controllers;
 
 use common\models\HistorialTraslado;
+use common\models\BajaEquipo;
+use common\models\Equipos;
+use common\models\MovimientosInventario;
 use backend\models\search\HistorialTrasladoSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\filters\AccessControl;
+use common\models\PermisosHelpers;
 
 /**
  * HistorialTrasladoController implements the CRUD actions for HistorialTraslado model.
@@ -21,6 +26,30 @@ class HistorialTrasladoController extends Controller
         return array_merge(
             parent::behaviors(),
             [
+                'access' => [
+                    'class' => AccessControl::class,
+                    'only' => ['index', 'view', 'create', 'update', 'delete'],
+                    'rules' => [
+                        [
+                            'actions' => ['index', 'view', 'create'],
+                            'allow' => true,
+                            'roles' => ['@'],
+                            'matchCallback' => static function ($rule, $action) {
+                                return PermisosHelpers::requerirMinimoRol('Admin')
+                                    && PermisosHelpers::requerirEstado('Activo');
+                            },
+                        ],
+                        [
+                            'actions' => ['update', 'delete'],
+                            'allow' => true,
+                            'roles' => ['@'],
+                            'matchCallback' => static function ($rule, $action) {
+                                return PermisosHelpers::requerirMinimoRol('SuperUsuario')
+                                    && PermisosHelpers::requerirEstado('Activo');
+                            },
+                        ],
+                    ],
+                ],
                 'verbs' => [
                     'class' => VerbFilter::className(),
                     'actions' => [
@@ -71,6 +100,13 @@ class HistorialTrasladoController extends Controller
 
         if ($this->request->isPost) {
             if ($model->load($this->request->post()) && $model->save()) {
+                MovimientosInventario::registrar('Traslado', $model->equipos_id, [
+                    'referencia_id' => $model->id,
+                    'departamento_origen_id' => $model->departamento_origen_id,
+                    'departamento_destino_id' => $model->departamento_destino_id,
+                    'fecha_movimiento' => $model->fecha_traslado,
+                    'observaciones' => $model->motivo_traslado,
+                ]);
                 return $this->redirect(['view', 'id' => $model->id]);
             }
         } else {
@@ -79,6 +115,7 @@ class HistorialTrasladoController extends Controller
 
         return $this->render('create', [
             'model' => $model,
+            'equipos' => $this->equiposDisponibles(),
         ]);
     }
 
@@ -94,11 +131,19 @@ class HistorialTrasladoController extends Controller
         $model = $this->findModel($id);
 
         if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+            MovimientosInventario::registrar('Traslado', $model->equipos_id, [
+                'referencia_id' => $model->id,
+                'departamento_origen_id' => $model->departamento_origen_id,
+                'departamento_destino_id' => $model->departamento_destino_id,
+                'fecha_movimiento' => $model->fecha_traslado,
+                'observaciones' => $model->motivo_traslado,
+            ]);
             return $this->redirect(['view', 'id' => $model->id]);
         }
 
         return $this->render('update', [
             'model' => $model,
+            'equipos' => $this->equiposDisponibles(),
         ]);
     }
 
@@ -130,5 +175,19 @@ class HistorialTrasladoController extends Controller
         }
 
         throw new NotFoundHttpException('The requested page does not exist.');
+    }
+
+    private function equiposDisponibles(): array
+    {
+        return \yii\helpers\ArrayHelper::map(
+            Equipos::find()
+                ->andWhere(['not in', 'id', BajaEquipo::find()->select('equipos_id')->where(['estado_baja' => 'Activa'])])
+                ->orderBy(['numero_inventario' => SORT_ASC])
+                ->all(),
+            'id',
+            function (Equipos $equipo) {
+                return $equipo->numero_inventario . ' - ' . ($equipo->numero_serie ?: 'Sin número de serie');
+            }
+        );
     }
 }

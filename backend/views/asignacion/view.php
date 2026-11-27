@@ -6,8 +6,8 @@ use yii\widgets\DetailView;
 /** @var yii\web\View $this */
 /** @var common\models\Asignacion $model */
 
-$this->title = $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Asignacions', 'url' => ['index']];
+$this->title = 'Asignación #' . $model->id;
+$this->params['breadcrumbs'][] = ['label' => 'Asignaciones', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 \yii\web\YiiAsset::register($this);
 ?>
@@ -16,11 +16,11 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
-        <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
-        <?= Html::a('Delete', ['delete', 'id' => $model->id], [
+        <?= Html::a('Editar', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+        <?= Html::a('Eliminar', ['delete', 'id' => $model->id], [
             'class' => 'btn btn-danger',
             'data' => [
-                'confirm' => 'Are you sure you want to delete this item?',
+                'confirm' => '¿Seguro que deseas eliminar esta asignación?',
                 'method' => 'post',
             ],
         ]) ?>
@@ -30,10 +30,20 @@ $this->params['breadcrumbs'][] = $this->title;
         'model' => $model,
         'attributes' => [
             'id',
-            'equipos_id',
+            [
+                'label' => 'Equipo',
+                'value' => $model->equipos
+                    ? $model->equipos->numero_inventario
+                    : 'No definido',
+            ],
             'observaciones:ntext',
             'fecha_asignacion',
-            'departamentos_id',
+            [
+                'label' => 'Departamento',
+                'value' => $model->departamentos
+                    ? $model->departamentos->descripcion
+                    : 'No definido',
+            ],
         ],
     ]) ?>
 

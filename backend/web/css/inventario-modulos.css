@@ -1,0 +1,584 @@
+:root {
+    --inventory-primary: #1f4e78;
+    --inventory-primary-dark: #173753;
+    --inventory-soft: #eef5fb;
+    --inventory-border: #dce5ee;
+}
+
+.equipos-index,
+.asignacion-index,
+.prestamos-index,
+.baja-equipo-index,
+.movimientos-inventario-index,
+.historial-traslado-index {
+    color: #334155;
+}
+
+.equipos-form,
+.asignacion-form,
+.prestamos-form,
+.baja-equipo-form,
+.historial-traslado-form,
+.equipos-view,
+.asignacion-view,
+.prestamos-view,
+.baja-equipo-view,
+.historial-traslado-view,
+.movimientos-inventario-view {
+    max-width: 1120px;
+    color: #334155;
+}
+
+.equipos-form,
+.asignacion-form,
+.prestamos-form,
+.baja-equipo-form,
+.historial-traslado-form {
+    padding: 1.5rem;
+    border: 1px solid var(--inventory-border);
+    border-top: 4px solid var(--inventory-primary);
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 0.35rem 1rem rgba(15, 23, 42, 0.06);
+}
+
+.equipos-form .form-label,
+.asignacion-form .form-label,
+.prestamos-form .form-label,
+.baja-equipo-form .form-label,
+.historial-traslado-form .form-label {
+    color: var(--inventory-primary-dark);
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.equipos-form .form-control,
+.equipos-form .form-select,
+.asignacion-form .form-control,
+.asignacion-form .form-select,
+.prestamos-form .form-control,
+.prestamos-form .form-select,
+.baja-equipo-form .form-control,
+.baja-equipo-form .form-select,
+.historial-traslado-form .form-control,
+.historial-traslado-form .form-select,
+.equipos-form .select2-container--default .select2-selection--single,
+.asignacion-form .select2-container--default .select2-selection--single,
+.prestamos-form .select2-container--default .select2-selection--single,
+.baja-equipo-form .select2-container--default .select2-selection--single,
+.historial-traslado-form .select2-container--default .select2-selection--single {
+    border-color: #cbd5e1;
+    border-radius: 0.45rem;
+    min-height: 2.45rem;
+}
+
+.equipos-form textarea.form-control,
+.asignacion-form textarea.form-control,
+.prestamos-form textarea.form-control,
+.baja-equipo-form textarea.form-control {
+    min-height: 7rem;
+}
+
+.equipos-form .form-group,
+.asignacion-form .form-group,
+.prestamos-form .form-group,
+.baja-equipo-form .form-group,
+.historial-traslado-form .form-group {
+    margin-top: 1rem;
+}
+
+.equipos-form hr {
+    margin: 1.5rem 0 1rem;
+    border-color: var(--inventory-border);
+}
+
+.equipos-form h4 {
+    margin-bottom: 1rem;
+    color: var(--inventory-primary-dark);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.equipos-form img {
+    display: block;
+    max-width: 220px !important;
+    max-height: 150px;
+    margin: 0.5rem 0 1rem;
+    border: 1px solid var(--inventory-border) !important;
+    border-radius: 0.5rem;
+    object-fit: cover;
+    box-shadow: 0 0.25rem 0.7rem rgba(15, 23, 42, 0.1);
+}
+
+.equipos-form .btn-success,
+.asignacion-form .btn-success,
+.prestamos-form .btn-success,
+.baja-equipo-form .btn-success,
+.historial-traslado-form .btn-success {
+    border: 0;
+    background: var(--inventory-primary);
+    box-shadow: 0 0.25rem 0.6rem rgba(31, 78, 120, 0.2);
+    font-weight: 600;
+}
+
+.equipos-form .btn-success:hover,
+.asignacion-form .btn-success:hover,
+.prestamos-form .btn-success:hover,
+.baja-equipo-form .btn-success:hover,
+.historial-traslado-form .btn-success:hover {
+    background: var(--inventory-primary-dark);
+}
+
+.equipos-view,
+.asignacion-view,
+.prestamos-view,
+.baja-equipo-view,
+.historial-traslado-view,
+.movimientos-inventario-view {
+    padding: 1.5rem;
+    border: 1px solid var(--inventory-border);
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 0.35rem 1rem rgba(15, 23, 42, 0.06);
+}
+
+.equipos-view h1,
+.asignacion-view h1,
+.prestamos-view h1,
+.baja-equipo-view h1,
+.historial-traslado-view h1,
+.movimientos-inventario-view h1 {
+    margin-bottom: 1rem;
+    color: var(--inventory-primary-dark);
+    font-weight: 700;
+}
+
+.equipos-view .detail-view,
+.asignacion-view .detail-view,
+.prestamos-view .detail-view,
+.baja-equipo-view .detail-view,
+.historial-traslado-view .detail-view,
+.movimientos-inventario-view .detail-view {
+    overflow: hidden;
+    border: 1px solid var(--inventory-border);
+    border-radius: 0.55rem;
+}
+
+.equipos-view .detail-view th,
+.asignacion-view .detail-view th,
+.prestamos-view .detail-view th,
+.baja-equipo-view .detail-view th,
+.historial-traslado-view .detail-view th,
+.movimientos-inventario-view .detail-view th {
+    width: 30%;
+    background: var(--inventory-soft);
+    color: var(--inventory-primary-dark);
+    font-weight: 700;
+}
+
+.equipos-view .detail-view td,
+.equipos-view .detail-view th,
+.asignacion-view .detail-view td,
+.asignacion-view .detail-view th,
+.prestamos-view .detail-view td,
+.prestamos-view .detail-view th,
+.baja-equipo-view .detail-view td,
+.baja-equipo-view .detail-view th,
+.historial-traslado-view .detail-view td,
+.historial-traslado-view .detail-view th,
+.movimientos-inventario-view .detail-view td,
+.movimientos-inventario-view .detail-view th {
+    padding: 0.8rem 1rem;
+    border-color: var(--inventory-border);
+    vertical-align: middle;
+}
+
+.equipos-view .detail-view img {
+    max-width: 220px !important;
+    max-height: 160px;
+    border: 1px solid var(--inventory-border);
+    border-radius: 0.5rem;
+    object-fit: cover;
+}
+
+.equipos-create > h1,
+.equipos-update > h1,
+.asignacion-create > h1,
+.asignacion-update > h1,
+.prestamos-create > h1,
+.prestamos-update > h1,
+.baja-equipo-create > h1,
+.baja-equipo-update > h1,
+.historial-traslado-create > h1,
+.historial-traslado-update > h1 {
+    color: var(--inventory-primary-dark);
+    font-weight: 700;
+}
+
+.equipos-index > h1,
+.asignacion-index > h1,
+.prestamos-index > h1,
+.baja-equipo-index > h1,
+.movimientos-inventario-index > h1,
+.historial-traslado-index > h1 {
+    margin-bottom: 0.35rem;
+    color: var(--inventory-primary-dark);
+    font-weight: 700;
+}
+
+.equipos-index > h1::before,
+.asignacion-index > h1::before,
+.prestamos-index > h1::before,
+.baja-equipo-index > h1::before,
+.movimientos-inventario-index > h1::before,
+.historial-traslado-index > h1::before {
+    display: inline-block;
+    width: 0.35rem;
+    height: 1.8rem;
+    margin-right: 0.65rem;
+    border-radius: 0.25rem;
+    background: var(--inventory-primary);
+    content: "";
+    vertical-align: -0.25rem;
+}
+
+.equipos-index > p,
+.asignacion-index > p,
+.prestamos-index > p,
+.baja-equipo-index > p,
+.movimientos-inventario-index > p,
+.historial-traslado-index > p {
+    margin-bottom: 1.15rem;
+}
+
+.equipos-index > p a,
+.asignacion-index > p a,
+.prestamos-index > p a,
+.baja-equipo-index > p a,
+.historial-traslado-index > p a {
+    border: 0;
+    border-radius: 0.45rem;
+    background: var(--inventory-primary);
+    box-shadow: 0 0.25rem 0.6rem rgba(31, 78, 120, 0.2);
+    font-weight: 600;
+}
+
+.equipos-index > p a:hover,
+.asignacion-index > p a:hover,
+.prestamos-index > p a:hover,
+.baja-equipo-index > p a:hover,
+.historial-traslado-index > p a:hover {
+    background: var(--inventory-primary-dark);
+}
+
+.equipos-index .grid-view,
+.asignacion-index .grid-view,
+.prestamos-index .grid-view,
+.baja-equipo-index .grid-view,
+.movimientos-inventario-index .grid-view,
+.historial-traslado-index .grid-view {
+    overflow: hidden;
+    border: 1px solid var(--inventory-border);
+    border-radius: 0.7rem;
+    background: #ffffff;
+    box-shadow: 0 0.35rem 1rem rgba(15, 23, 42, 0.06);
+}
+
+.equipos-index .grid-view table,
+.asignacion-index .grid-view table,
+.prestamos-index .grid-view table,
+.baja-equipo-index .grid-view table,
+.movimientos-inventario-index .grid-view table,
+.historial-traslado-index .grid-view table {
+    margin-bottom: 0;
+}
+
+.equipos-index .grid-view thead th,
+.asignacion-index .grid-view thead th,
+.prestamos-index .grid-view thead th,
+.baja-equipo-index .grid-view thead th,
+.movimientos-inventario-index .grid-view thead th,
+.historial-traslado-index .grid-view thead th {
+    border: 0;
+    background: var(--inventory-primary);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.equipos-index .grid-view thead th a,
+.asignacion-index .grid-view thead th a,
+.prestamos-index .grid-view thead th a,
+.baja-equipo-index .grid-view thead th a,
+.movimientos-inventario-index .grid-view thead th a,
+.historial-traslado-index .grid-view thead th a {
+    color: #ffffff;
+}
+
+.equipos-index .grid-view td,
+.asignacion-index .grid-view td,
+.prestamos-index .grid-view td,
+.baja-equipo-index .grid-view td,
+.movimientos-inventario-index .grid-view td,
+.historial-traslado-index .grid-view td {
+    vertical-align: middle;
+}
+
+.equipos-index .grid-view tbody tr:hover,
+.asignacion-index .grid-view tbody tr:hover,
+.prestamos-index .grid-view tbody tr:hover,
+.baja-equipo-index .grid-view tbody tr:hover,
+.movimientos-inventario-index .grid-view tbody tr:hover,
+.historial-traslado-index .grid-view tbody tr:hover {
+    background: var(--inventory-soft);
+}
+
+.equipos-index .grid-view .filters td,
+.asignacion-index .grid-view .filters td,
+.prestamos-index .grid-view .filters td,
+.baja-equipo-index .grid-view .filters td,
+.movimientos-inventario-index .grid-view .filters td,
+.historial-traslado-index .grid-view .filters td {
+    background: #f8fafc;
+    border-top: 1px solid var(--inventory-border);
+}
+
+.equipos-index .grid-view .filters input,
+.asignacion-index .grid-view .filters input,
+.prestamos-index .grid-view .filters input,
+.baja-equipo-index .grid-view .filters input,
+.movimientos-inventario-index .grid-view .filters input,
+.historial-traslado-index .grid-view .filters input {
+    border-color: #cbd5e1;
+    border-radius: 0.35rem;
+    min-height: 2.1rem;
+}
+
+.equipos-index .pagination,
+.asignacion-index .pagination,
+.prestamos-index .pagination,
+.baja-equipo-index .pagination,
+.movimientos-inventario-index .pagination,
+.historial-traslado-index .pagination {
+    margin: 0;
+    padding: 0.85rem;
+}
+
+.equipos-index .pagination .page-link,
+.asignacion-index .pagination .page-link,
+.prestamos-index .pagination .page-link,
+.baja-equipo-index .pagination .page-link,
+.movimientos-inventario-index .pagination .page-link,
+.historial-traslado-index .pagination .page-link {
+    border-color: var(--inventory-border);
+    color: var(--inventory-primary);
+}
+
+.equipos-index .pagination .active .page-link,
+.asignacion-index .pagination .active .page-link,
+.prestamos-index .pagination .active .page-link,
+.baja-equipo-index .pagination .active .page-link,
+.movimientos-inventario-index .pagination .active .page-link,
+.historial-traslado-index .pagination .active .page-link {
+    border-color: var(--inventory-primary);
+    background: var(--inventory-primary);
+    color: #ffffff;
+}
+
+.equipos-index .action-column,
+.asignacion-index .action-column,
+.prestamos-index .action-column,
+.baja-equipo-index .action-column,
+.movimientos-inventario-index .action-column,
+.historial-traslado-index .action-column {
+    white-space: nowrap;
+}
+
+.equipos-index .action-column a,
+.asignacion-index .action-column a,
+.prestamos-index .action-column a,
+.baja-equipo-index .action-column a,
+.movimientos-inventario-index .action-column a,
+.historial-traslado-index .action-column a {
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0.1rem;
+    border-radius: 0.35rem;
+    background: var(--inventory-soft);
+}
+
+.equipos-index .action-column a:hover,
+.asignacion-index .action-column a:hover,
+.prestamos-index .action-column a:hover,
+.baja-equipo-index .action-column a:hover,
+.movimientos-inventario-index .action-column a:hover,
+.historial-traslado-index .action-column a:hover {
+    background: #d9eaf7;
+}
+
+.equipos-index .form-control,
+.equipos-index .form-select,
+.asignacion-index .form-control,
+.asignacion-index .form-select,
+.prestamos-index .form-control,
+.prestamos-index .form-select,
+.baja-equipo-index .form-control,
+.baja-equipo-index .form-select,
+.historial-traslado-index .form-control,
+.historial-traslado-index .form-select {
+    border-color: #cbd5e1;
+    border-radius: 0.45rem;
+}
+
+.equipos-index .card,
+.asignacion-index .card,
+.prestamos-index .card,
+.baja-equipo-index .card,
+.movimientos-inventario-index .card,
+.historial-traslado-index .card {
+    border-color: var(--inventory-border);
+    border-radius: 0.7rem;
+}
+
+@media (max-width: 768px) {
+    .equipos-index .grid-view,
+    .asignacion-index .grid-view,
+    .prestamos-index .grid-view,
+    .baja-equipo-index .grid-view,
+    .movimientos-inventario-index .grid-view,
+    .historial-traslado-index .grid-view {
+        overflow-x: auto;
+    }
+}
+
+html[data-bs-theme="dark"] {
+    --inventory-primary: #6ea8d7;
+    --inventory-primary-dark: #b7d7f0;
+    --inventory-soft: #1d3345;
+    --inventory-border: #334b60;
+}
+
+html[data-bs-theme="dark"] .equipos-index,
+html[data-bs-theme="dark"] .asignacion-index,
+html[data-bs-theme="dark"] .prestamos-index,
+html[data-bs-theme="dark"] .baja-equipo-index,
+html[data-bs-theme="dark"] .movimientos-inventario-index,
+html[data-bs-theme="dark"] .historial-traslado-index,
+html[data-bs-theme="dark"] .equipos-form,
+html[data-bs-theme="dark"] .asignacion-form,
+html[data-bs-theme="dark"] .prestamos-form,
+html[data-bs-theme="dark"] .baja-equipo-form,
+html[data-bs-theme="dark"] .historial-traslado-form,
+html[data-bs-theme="dark"] .equipos-view,
+html[data-bs-theme="dark"] .asignacion-view,
+html[data-bs-theme="dark"] .prestamos-view,
+html[data-bs-theme="dark"] .baja-equipo-view,
+html[data-bs-theme="dark"] .historial-traslado-view,
+html[data-bs-theme="dark"] .movimientos-inventario-view {
+    color: #d7e2ed;
+}
+
+html[data-bs-theme="dark"] .equipos-form,
+html[data-bs-theme="dark"] .asignacion-form,
+html[data-bs-theme="dark"] .prestamos-form,
+html[data-bs-theme="dark"] .baja-equipo-form,
+html[data-bs-theme="dark"] .historial-traslado-form,
+html[data-bs-theme="dark"] .equipos-view,
+html[data-bs-theme="dark"] .asignacion-view,
+html[data-bs-theme="dark"] .prestamos-view,
+html[data-bs-theme="dark"] .baja-equipo-view,
+html[data-bs-theme="dark"] .historial-traslado-view,
+html[data-bs-theme="dark"] .movimientos-inventario-view,
+html[data-bs-theme="dark"] .equipos-index .grid-view,
+html[data-bs-theme="dark"] .asignacion-index .grid-view,
+html[data-bs-theme="dark"] .prestamos-index .grid-view,
+html[data-bs-theme="dark"] .baja-equipo-index .grid-view,
+html[data-bs-theme="dark"] .movimientos-inventario-index .grid-view,
+html[data-bs-theme="dark"] .historial-traslado-index .grid-view {
+    border-color: var(--inventory-border);
+    background: #172431;
+    box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+html[data-bs-theme="dark"] .equipos-index .grid-view tbody tr,
+html[data-bs-theme="dark"] .asignacion-index .grid-view tbody tr,
+html[data-bs-theme="dark"] .prestamos-index .grid-view tbody tr,
+html[data-bs-theme="dark"] .baja-equipo-index .grid-view tbody tr,
+html[data-bs-theme="dark"] .movimientos-inventario-index .grid-view tbody tr,
+html[data-bs-theme="dark"] .historial-traslado-index .grid-view tbody tr {
+    color: #d7e2ed;
+}
+
+html[data-bs-theme="dark"] .equipos-index .grid-view .filters td,
+html[data-bs-theme="dark"] .asignacion-index .grid-view .filters td,
+html[data-bs-theme="dark"] .prestamos-index .grid-view .filters td,
+html[data-bs-theme="dark"] .baja-equipo-index .grid-view .filters td,
+html[data-bs-theme="dark"] .movimientos-inventario-index .grid-view .filters td,
+html[data-bs-theme="dark"] .historial-traslado-index .grid-view .filters td {
+    background: #1d2d3b;
+}
+
+html[data-bs-theme="dark"] .equipos-index .grid-view .filters input,
+html[data-bs-theme="dark"] .asignacion-index .grid-view .filters input,
+html[data-bs-theme="dark"] .prestamos-index .grid-view .filters input,
+html[data-bs-theme="dark"] .baja-equipo-index .grid-view .filters input,
+html[data-bs-theme="dark"] .movimientos-inventario-index .grid-view .filters input,
+html[data-bs-theme="dark"] .historial-traslado-index .grid-view .filters input,
+html[data-bs-theme="dark"] .equipos-form .form-control,
+html[data-bs-theme="dark"] .equipos-form .form-select,
+html[data-bs-theme="dark"] .asignacion-form .form-control,
+html[data-bs-theme="dark"] .asignacion-form .form-select,
+html[data-bs-theme="dark"] .prestamos-form .form-control,
+html[data-bs-theme="dark"] .prestamos-form .form-select,
+html[data-bs-theme="dark"] .baja-equipo-form .form-control,
+html[data-bs-theme="dark"] .baja-equipo-form .form-select,
+html[data-bs-theme="dark"] .historial-traslado-form .form-control,
+html[data-bs-theme="dark"] .historial-traslado-form .form-select {
+    border-color: #49657d;
+    background-color: #1d2d3b;
+    color: #e6eef5;
+}
+
+html[data-bs-theme="dark"] .equipos-form .form-label,
+html[data-bs-theme="dark"] .asignacion-form .form-label,
+html[data-bs-theme="dark"] .prestamos-form .form-label,
+html[data-bs-theme="dark"] .baja-equipo-form .form-label,
+html[data-bs-theme="dark"] .historial-traslado-form .form-label,
+html[data-bs-theme="dark"] .equipos-view h1,
+html[data-bs-theme="dark"] .asignacion-view h1,
+html[data-bs-theme="dark"] .prestamos-view h1,
+html[data-bs-theme="dark"] .baja-equipo-view h1,
+html[data-bs-theme="dark"] .historial-traslado-view h1,
+html[data-bs-theme="dark"] .movimientos-inventario-view h1 {
+    color: var(--inventory-primary-dark);
+}
+
+html[data-bs-theme="dark"] .equipos-view .detail-view th,
+html[data-bs-theme="dark"] .asignacion-view .detail-view th,
+html[data-bs-theme="dark"] .prestamos-view .detail-view th,
+html[data-bs-theme="dark"] .baja-equipo-view .detail-view th,
+html[data-bs-theme="dark"] .historial-traslado-view .detail-view th,
+html[data-bs-theme="dark"] .movimientos-inventario-view .detail-view th {
+    background: #1d3345;
+    color: #b7d7f0;
+}
+
+html[data-bs-theme="dark"] .equipos-view .detail-view td,
+html[data-bs-theme="dark"] .equipos-view .detail-view th,
+html[data-bs-theme="dark"] .asignacion-view .detail-view td,
+html[data-bs-theme="dark"] .asignacion-view .detail-view th,
+html[data-bs-theme="dark"] .prestamos-view .detail-view td,
+html[data-bs-theme="dark"] .prestamos-view .detail-view th,
+html[data-bs-theme="dark"] .baja-equipo-view .detail-view td,
+html[data-bs-theme="dark"] .baja-equipo-view .detail-view th,
+html[data-bs-theme="dark"] .historial-traslado-view .detail-view td,
+html[data-bs-theme="dark"] .historial-traslado-view .detail-view th,
+html[data-bs-theme="dark"] .movimientos-inventario-view .detail-view td,
+html[data-bs-theme="dark"] .movimientos-inventario-view .detail-view th {
+    border-color: var(--inventory-border);
+}

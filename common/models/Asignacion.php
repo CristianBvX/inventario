@@ -36,6 +36,10 @@ class Asignacion extends \yii\db\ActiveRecord
             [['equipos_id', 'departamentos_id'], 'integer'],
             [['observaciones'], 'string'],
             [['fecha_asignacion'], 'safe'],
+            [['equipos_id'], 'unique',
+                'targetClass' => self::class,
+                'message' => 'Este equipo ya está asignado a un departamento.',
+            ],
             [['departamentos_id'], 'exist', 'skipOnError' => true, 'targetClass' => Departamentos::class, 'targetAttribute' => ['departamentos_id' => 'id']],
             [['equipos_id'], 'exist', 'skipOnError' => true, 'targetClass' => Equipos::class, 'targetAttribute' => ['equipos_id' => 'id']],
         ];
@@ -50,8 +54,8 @@ class Asignacion extends \yii\db\ActiveRecord
             'id' => 'ID',
             'equipos_id' => 'Equipos ID',
             'observaciones' => 'Observaciones',
-            'fecha_asignacion' => 'Fecha Asignacion',
-            'departamentos_id' => 'Departamentos ID',
+            'fecha_asignacion' => 'Fecha de asignación',
+            'departamentos_id' => 'Departamento',
         ];
     }
 

@@ -13,8 +13,7 @@ class AppAsset extends BaseThemeAsset
     {
         parent::init();
 
-        // Agregar CSS específico de backend si es necesario
-        // $this->css[] = 'css/backend-specific.css';
+        $this->css[] = 'css/inventario-modulos.css';
 
         // Agregar JS específico de backend si es necesario
         // $this->js[] = 'js/backend-specific.js';

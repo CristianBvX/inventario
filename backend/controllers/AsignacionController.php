@@ -3,10 +3,17 @@
 namespace backend\controllers;
 
 use common\models\Asignacion;
+use common\models\BajaEquipo;
+use common\models\Departamentos;
+use common\models\Equipos;
+use common\models\MovimientosInventario;
 use backend\models\search\AsignacionSearch;
+use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\filters\AccessControl;
+use common\models\PermisosHelpers;
 
 /**
  * AsignacionController implements the CRUD actions for Asignacion model.
@@ -21,6 +28,30 @@ class AsignacionController extends Controller
         return array_merge(
             parent::behaviors(),
             [
+                'access' => [
+                    'class' => AccessControl::class,
+                    'only' => ['index', 'view', 'create', 'update', 'delete'],
+                    'rules' => [
+                        [
+                            'actions' => ['index', 'view', 'create'],
+                            'allow' => true,
+                            'roles' => ['@'],
+                            'matchCallback' => static function ($rule, $action) {
+                                return PermisosHelpers::requerirMinimoRol('Admin')
+                                    && PermisosHelpers::requerirEstado('Activo');
+                            },
+                        ],
+                        [
+                            'actions' => ['update', 'delete'],
+                            'allow' => true,
+                            'roles' => ['@'],
+                            'matchCallback' => static function ($rule, $action) {
+                                return PermisosHelpers::requerirMinimoRol('SuperUsuario')
+                                    && PermisosHelpers::requerirEstado('Activo');
+                            },
+                        ],
+                    ],
+                ],
                 'verbs' => [
                     'class' => VerbFilter::className(),
                     'actions' => [
@@ -69,8 +100,25 @@ class AsignacionController extends Controller
     {
         $model = new Asignacion();
 
+        $equipos = ArrayHelper::map(
+            Equipos::find()
+                ->andWhere(['not in', 'id', BajaEquipo::find()->select('equipos_id')->where(['estado_baja' => 'Activa'])])
+                ->orderBy(['numero_inventario' => SORT_ASC])
+                ->all(),
+            'id',
+            function (Equipos $equipo) {
+                return $equipo->numero_inventario . ' - ' . ($equipo->numero_serie ?: 'Sin número de serie');
+            }
+        );
+        $departamentos = ArrayHelper::map(Departamentos::find()->orderBy(['descripcion' => SORT_ASC])->all(), 'id', 'descripcion');
+
         if ($this->request->isPost) {
             if ($model->load($this->request->post()) && $model->save()) {
+                MovimientosInventario::registrar('Asignacion', $model->equipos_id, [
+                    'referencia_id' => $model->id,
+                    'departamento_destino_id' => $model->departamentos_id,
+                    'observaciones' => $model->observaciones,
+                ]);
                 return $this->redirect(['view', 'id' => $model->id]);
             }
         } else {
@@ -79,6 +127,8 @@ class AsignacionController extends Controller
 
         return $this->render('create', [
             'model' => $model,
+            'equipos' => $equipos,
+            'departamentos' => $departamentos,
         ]);
     }
 
@@ -93,12 +143,31 @@ class AsignacionController extends Controller
     {
         $model = $this->findModel($id);
 
+        $equipos = ArrayHelper::map(
+            Equipos::find()
+                ->andWhere(['not in', 'id', BajaEquipo::find()->select('equipos_id')->where(['estado_baja' => 'Activa'])])
+                ->orderBy(['numero_inventario' => SORT_ASC])
+                ->all(),
+            'id',
+            function (Equipos $equipo) {
+                return $equipo->numero_inventario . ' - ' . ($equipo->numero_serie ?: 'Sin número de serie');
+            }
+        );
+        $departamentos = ArrayHelper::map(Departamentos::find()->orderBy(['descripcion' => SORT_ASC])->all(), 'id', 'descripcion');
+
         if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+            MovimientosInventario::registrar('Asignacion', $model->equipos_id, [
+                'referencia_id' => $model->id,
+                'departamento_destino_id' => $model->departamentos_id,
+                'observaciones' => $model->observaciones,
+            ]);
             return $this->redirect(['view', 'id' => $model->id]);
         }
 
         return $this->render('update', [
             'model' => $model,
+            'equipos' => $equipos,
+            'departamentos' => $departamentos,
         ]);
     }
 

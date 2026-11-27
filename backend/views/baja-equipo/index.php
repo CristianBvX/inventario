@@ -34,6 +34,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'observaciones:ntext',
             'tipo_baja_id',
             'fecha_baja',
+            'estado_baja',
             [
                 'class' => ActionColumn::className(),
                 'urlCreator' => function ($action, BajaEquipo $model, $key, $index, $column) {
