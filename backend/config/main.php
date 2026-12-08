@@ -16,6 +16,7 @@ return [
     'aliases' => [
     '@frontendUrl' => 'http://localhost/normall/frontend/web',
     '@backendUrl'  => 'http://localhost/normall/backend/web',
+    '@equipmentUploadsPath' => '@frontend/web/uploads/equipos',
 ],
 
 

@@ -132,7 +132,7 @@ class EquiposController extends Controller
         if ($model->validate()) {
 
             // Ruta pública
-            $path = Yii::getAlias('@frontend/web/uploads/equipos/');
+            $path = rtrim(Yii::getAlias('@equipmentUploadsPath'), '/\\') . DIRECTORY_SEPARATOR;
 
             if (!file_exists($path)) {
                 mkdir($path, 0777, true);
@@ -217,7 +217,7 @@ class EquiposController extends Controller
             }
         }
 
-        $path = Yii::getAlias('@frontend/web/uploads/equipos/');
+        $path = rtrim(Yii::getAlias('@equipmentUploadsPath'), '/\\') . DIRECTORY_SEPARATOR;
 
         if (!file_exists($path)) {
             mkdir($path, 0777, true);
